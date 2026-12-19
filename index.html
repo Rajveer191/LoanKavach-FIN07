@@ -744,7 +744,7 @@
       }
     };
 
-    const RULES = [
+   const RULES = [
       {
         pattern: /\b(0%\s*interest|no\s*cibil|without\s*documents?|guaranteed\s*approval|pre-?approved|instant\s*loan|in\s*5\s*minutes)\b/gi,
         score: 25,
@@ -773,12 +773,57 @@
         }
       },
       {
-        pattern: /(bit\.ly|tinyurl\.com|t\.co|rb\.gy|\.xyz|\.top|\.tk|http:\/\/[^\s]+)/gi,
-        score: 28,
+        pattern: /(bit\.ly|tinyurl\.com|t\.co|rb\.gy|is\.gd|cutt\.ly|shorturl\.at|goo\.gl)/gi,
+        score: 30,
         reason: {
-          en: "Suspicious, shortened, or unencrypted (HTTP) link detected.",
-          gu: "શંકાસ્પદ, ટૂંકી (shortened) અથવા અસુરક્ષિત HTTP લિંક મળી.",
-          hi: "संदिग्ध, शॉर्ट या असुरक्षित (HTTP) लिंक पाया गया।"
+          en: "Shortened URL hides the real destination website.",
+          gu: "ટૂંકી (shortened) લિંક અસલી વેબસાઇટનું સરનામું છુપાવે છે.",
+          hi: "शॉर्ट लिंक असली वेबसाइट का पता छुपाता है।"
+        }
+      },
+      {
+        pattern: /(\.xyz|\.top|\.tk|\.ml|\.ga|\.cf|\.click|\.loan|\.vip|\.pw|\.cc|\.buzz|\.work|\.shop)\b/gi,
+        score: 35,
+        reason: {
+          en: "High-risk or unusual domain extension commonly used in phishing.",
+          gu: "શંકાસ્પદ ડોમેન એક્સ્ટેંશન જે ફિશિંગમાં વધુ વપરાય છે.",
+          hi: "संदिग्ध डोमेन एक्सटेंशन जो फ़िशिंग में अधिक उपयोग होता है।"
+        }
+      },
+      {
+        pattern: /http:\/\/[^\s]+/gi,
+        score: 20,
+        reason: {
+          en: "Unencrypted HTTP link (not secure HTTPS).",
+          gu: "અસુરક્ષિત HTTP લિંક (HTTPS નથી).",
+          hi: "असुरक्षित HTTP लिंक (HTTPS नहीं है)।"
+        }
+      },
+      {
+        pattern: /\b\d{1,3}(\.\d{1,3}){3}\b/g,
+        score: 40,
+        reason: {
+          en: "Raw IP address link — legitimate banks do not send IP-based loan links.",
+          gu: "IP એડ્રેસ વાળી લિંક — સાચી બેંક આવી લિંક નથી મોકલતી.",
+          hi: "IP एड्रेस वाला लिंक — असली बैंक ऐसे लिंक नहीं भेजते।"
+        }
+      },
+      {
+        pattern: /(redirect_uri_mismatch|error=|404|unauthorized|invalid_request|failed|mismatch|blocked|suspended)/gi,
+        score: 25,
+        reason: {
+          en: "Error/redirect anomaly detected in link or message — avoid trusting broken or misconfigured pages.",
+          gu: "લિંક કે મેસેજમાં એરર/રીડાયરેક્ટ સમસ્યા મળી — આવી લિંક પર વિશ્વાસ ન કરો.",
+          hi: "लिंक या मैसेज में एरर/रीडायरेक्ट समस्या मिली — ऐसे लिंक पर भरोसा न करें।"
+        }
+      },
+      {
+        pattern: /(https?:\/\/[^\s]*?(login|verify|kyc|claim|bonus|update|auth|bank|loan|secure|free)[^\s]*)/gi,
+        score: 25,
+        reason: {
+          en: "Suspicious keyword inside URL path (e.g., verify, KYC, claim, loan).",
+          gu: "લિંકની અંદર શંકાસ્પદ શબ્દ (verify, KYC, claim, loan).",
+          hi: "लिंक के अंदर संदिग्ध शब्द (verify, KYC, claim, loan)।"
         }
       },
       {
@@ -789,9 +834,17 @@
           gu: "સીધી APK ડાઉનલોડ લિંક — ડેટા ચોરી અને સ્પાયવેરનું મોટું જોખમ.",
           hi: "सीधा APK डाउनलोड लिंक — डेटा चोरी और मैलवेयर का बड़ा खतरा।"
         }
+      },
+      {
+        pattern: /(https?:\/\/[^\s]+|www\.[^\s]+)/gi,
+        score: 15,
+        reason: {
+          en: "External link detected — verify the sender and domain manually before opening.",
+          gu: "બાહ્ય લિંક મળી — ઓપન કરતા પહેલા ડોમેન જાતે ચકાસો.",
+          hi: "बाहरी लिंक मिला — खोलने से पहले डोमेन खुद जांचें।"
+        }
       }
     ];
-
     function setLang(lang, btn) {
       currentLang = lang;
       document.querySelectorAll('.lang-btn').forEach(b => b.classList.remove('active'));

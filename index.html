@@ -3,19 +3,24 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>LoanKavach — On-Device Fake-Loan Checker (FIN07)</title>
+  <title>LoanKavach — Dark Cyber-Brutalism (FIN07)</title>
+  <link rel="icon" type="image/png" href="logo.png" />
   <style>
     :root {
-      --bg: #05070c;
-      --card: rgba(17, 24, 39, 0.72);
-      --border: rgba(56, 189, 248, 0.22);
-      --cyan: #22d3ee;
-      --blue: #3b82f6;
-      --text: #f1f5f9;
+      --bg: #050505;
+      --surface: #0c0f14;
+      --surface-2: #121720;
+      --ink: #f8fafc;
       --muted: #94a3b8;
+      --cyan: #22d3ee;
+      --yellow: #facc15;
       --safe: #10b981;
       --warn: #f59e0b;
       --danger: #ef4444;
+      --border: 2px solid #22d3ee;
+      --shadow-cyan: 5px 5px 0px #22d3ee;
+      --shadow-white: 4px 4px 0px #f8fafc;
+      --shadow-sm: 3px 3px 0px #22d3ee;
     }
 
     * {
@@ -26,17 +31,19 @@
     }
 
     body {
-      background: radial-gradient(circle at top right, rgba(34, 211, 238, 0.12), transparent 40%),
-                  radial-gradient(circle at bottom left, rgba(59, 130, 246, 0.12), transparent 40%),
-                  var(--bg);
-      color: var(--text);
+      background-color: var(--bg);
+      background-image:
+        linear-gradient(rgba(34, 211, 238, 0.06) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(34, 211, 238, 0.06) 1px, transparent 1px);
+      background-size: 32px 32px;
+      color: var(--ink);
       min-height: 100vh;
-      padding: 24px 16px 48px;
+      padding: 28px 16px 56px;
       line-height: 1.5;
     }
 
     .container {
-      max-width: 980px;
+      max-width: 1020px;
       margin: 0 auto;
     }
 
@@ -46,262 +53,403 @@
       align-items: center;
       justify-content: space-between;
       gap: 16px;
-      margin-bottom: 24px;
+      margin-bottom: 22px;
+      padding-bottom: 18px;
+      border-bottom: 3px solid var(--cyan);
     }
 
     .brand {
       display: flex;
       align-items: center;
-      gap: 12px;
+      gap: 14px;
     }
 
-    .logo {
-      width: 44px;
-      height: 44px;
-      border-radius: 12px;
-      background: linear-gradient(135deg, var(--cyan), var(--blue));
-      display: grid;
-      place-items: center;
-      font-weight: 800;
-      color: #020617;
-      font-size: 20px;
-      box-shadow: 0 0 24px rgba(34, 211, 238, 0.35);
+    .brand img {
+      width: 56px;
+      height: 56px;
+      object-fit: cover;
+      border: 2px solid var(--cyan);
+      box-shadow: 4px 4px 0px var(--cyan);
+      background: #000;
     }
 
     .brand h1 {
-      font-size: 1.5rem;
-      letter-spacing: -0.02em;
+      font-size: 1.85rem;
+      font-weight: 900;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      color: var(--ink);
+      line-height: 1.1;
     }
 
     .brand p {
-      font-size: 0.85rem;
-      color: var(--muted);
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 0.82rem;
+      color: var(--cyan);
+      margin-top: 3px;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
     }
 
     .top-controls {
       display: flex;
       align-items: center;
-      gap: 10px;
+      gap: 12px;
       flex-wrap: wrap;
     }
 
     .privacy-badge {
-      font-size: 0.78rem;
-      padding: 6px 12px;
-      border-radius: 999px;
-      background: rgba(16, 185, 129, 0.12);
-      border: 1px solid rgba(16, 185, 129, 0.4);
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 0.76rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      padding: 8px 12px;
+      background: #052e16;
+      border: 2px solid var(--safe);
+      box-shadow: 3px 3px 0px var(--safe);
       color: #6ee7b7;
-      font-weight: 600;
+    }
+
+    .dot {
+      width: 9px;
+      height: 9px;
+      background: var(--safe);
+      animation: blink 1.2s steps(2, start) infinite;
+    }
+
+    @keyframes blink {
+      to { opacity: 0.2; }
     }
 
     .lang-switch {
       display: flex;
-      background: rgba(15, 23, 42, 0.9);
-      border: 1px solid var(--border);
-      border-radius: 10px;
-      padding: 3px;
+      background: var(--surface);
+      border: 2px solid var(--ink);
+      box-shadow: 3px 3px 0px var(--ink);
     }
 
     .lang-btn {
       background: transparent;
       border: none;
-      color: var(--muted);
-      padding: 6px 12px;
-      border-radius: 8px;
+      border-right: 2px solid var(--ink);
+      color: var(--ink);
+      padding: 8px 13px;
       cursor: pointer;
-      font-size: 0.85rem;
-      font-weight: 600;
-      transition: 0.2s;
+      font-size: 0.84rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      transition: 0.1s;
+    }
+
+    .lang-btn:last-child { border-right: none; }
+
+    .lang-btn:hover {
+      background: rgba(34, 211, 238, 0.2);
     }
 
     .lang-btn.active {
-      background: linear-gradient(135deg, var(--cyan), var(--blue));
-      color: #020617;
+      background: var(--cyan);
+      color: #050505;
     }
 
-    .glass {
-      background: var(--card);
-      backdrop-filter: blur(14px);
-      -webkit-backdrop-filter: blur(14px);
-      border: 1px solid var(--border);
-      border-radius: 18px;
-      padding: 22px;
-      box-shadow: 0 12px 40px rgba(0, 0, 0, 0.45);
+    .stats-strip {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 14px;
+      margin-bottom: 22px;
+    }
+
+    @media (max-width: 680px) {
+      .stats-strip { grid-template-columns: 1fr; }
+    }
+
+    .stat-card {
+      background: var(--surface);
+      border: 2px solid var(--ink);
+      box-shadow: 4px 4px 0px var(--cyan);
+      padding: 12px 14px;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .stat-icon {
+      font-size: 1.2rem;
+      width: 38px;
+      height: 38px;
+      background: var(--cyan);
+      color: #050505;
+      display: grid;
+      place-items: center;
+      font-weight: 900;
+      border: 2px solid #050505;
+      flex-shrink: 0;
+    }
+
+    .stat-card strong {
+      display: block;
+      font-size: 0.86rem;
+      text-transform: uppercase;
+      letter-spacing: 0.03em;
+      color: var(--ink);
+    }
+
+    .stat-card span {
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 0.74rem;
+      color: var(--muted);
+    }
+
+    .panel {
+      background: var(--surface);
+      border: 2px solid var(--cyan);
+      box-shadow: var(--shadow-cyan);
+      padding: 24px;
+    }
+
+    .section-title {
+      display: inline-block;
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 0.76rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      background: var(--cyan);
+      color: #050505;
+      padding: 4px 9px;
+      margin-bottom: 12px;
     }
 
     .samples-row {
       display: flex;
       flex-wrap: wrap;
-      gap: 8px;
-      margin: 12px 0 14px;
+      gap: 10px;
+      margin: 4px 0 16px;
     }
 
     .sample-chip {
-      background: rgba(34, 211, 238, 0.08);
-      border: 1px solid rgba(34, 211, 238, 0.28);
-      color: #bae6fd;
-      padding: 6px 12px;
-      border-radius: 999px;
+      background: var(--surface-2);
+      border: 2px solid var(--ink);
+      box-shadow: 3px 3px 0px var(--ink);
+      color: var(--ink);
+      padding: 7px 13px;
       font-size: 0.8rem;
+      font-weight: 700;
+      text-transform: uppercase;
       cursor: pointer;
-      transition: 0.2s;
+      transition: transform 0.1s, box-shadow 0.1s;
     }
 
     .sample-chip:hover {
-      background: rgba(34, 211, 238, 0.2);
-      transform: translateY(-1px);
+      background: var(--yellow);
+      color: #050505;
+      border-color: #050505;
+      box-shadow: 3px 3px 0px var(--cyan);
+    }
+
+    .sample-chip:active {
+      transform: translate(2px, 2px);
+      box-shadow: 1px 1px 0px var(--cyan);
     }
 
     textarea {
       width: 100%;
-      min-height: 128px;
-      background: rgba(2, 6, 23, 0.78);
-      border: 1px solid rgba(148, 163, 184, 0.25);
-      border-radius: 12px;
-      padding: 14px;
-      color: var(--text);
-      font-size: 0.96rem;
+      min-height: 136px;
+      background: #000000;
+      border: 2px solid var(--ink);
+      padding: 15px;
+      color: #e2e8f0;
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 0.94rem;
       resize: vertical;
       outline: none;
-      transition: 0.2s;
     }
 
     textarea:focus {
       border-color: var(--cyan);
-      box-shadow: 0 0 0 3px rgba(34, 211, 238, 0.15);
+      box-shadow: 4px 4px 0px var(--cyan);
     }
 
     .actions {
       display: flex;
-      gap: 10px;
-      margin-top: 14px;
+      gap: 12px;
+      margin-top: 16px;
       flex-wrap: wrap;
+      align-items: center;
     }
 
     .btn-primary {
-      background: linear-gradient(135deg, var(--cyan), var(--blue));
-      color: #020617;
-      border: none;
+      background: var(--cyan);
+      color: #050505;
+      border: 2px solid #050505;
+      box-shadow: 4px 4px 0px var(--ink);
       padding: 12px 24px;
-      border-radius: 10px;
-      font-weight: 700;
+      font-weight: 900;
       font-size: 0.95rem;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
       cursor: pointer;
-      transition: 0.2s;
+      transition: transform 0.1s, box-shadow 0.1s;
     }
 
     .btn-primary:hover {
-      opacity: 0.92;
-      transform: translateY(-1px);
+      background: var(--yellow);
+    }
+
+    .btn-primary:active {
+      transform: translate(3px, 3px);
+      box-shadow: 1px 1px 0px var(--ink);
     }
 
     .btn-secondary {
-      background: rgba(148, 163, 184, 0.12);
-      color: var(--text);
-      border: 1px solid rgba(148, 163, 184, 0.25);
+      background: var(--surface-2);
+      color: var(--ink);
+      border: 2px solid var(--ink);
+      box-shadow: 4px 4px 0px #475569;
       padding: 12px 18px;
-      border-radius: 10px;
-      font-weight: 600;
-      font-size: 0.92rem;
+      font-weight: 800;
+      font-size: 0.88rem;
+      text-transform: uppercase;
       cursor: pointer;
+      transition: transform 0.1s, box-shadow 0.1s;
+    }
+
+    .btn-secondary:hover {
+      border-color: var(--cyan);
+      color: var(--cyan);
+    }
+
+    .btn-secondary:active {
+      transform: translate(2px, 2px);
+      box-shadow: 1px 1px 0px #475569;
     }
 
     #result {
-      margin-top: 22px;
+      margin-top: 26px;
       display: none;
     }
 
     .result-grid {
       display: grid;
-      grid-template-columns: 1fr 1.2fr;
+      grid-template-columns: 0.95fr 1.25fr;
       gap: 18px;
     }
 
-    @media (max-width: 760px) {
-      .result-grid {
-        grid-template-columns: 1fr;
-      }
+    @media (max-width: 780px) {
+      .result-grid { grid-template-columns: 1fr; }
     }
 
-    .score-box {
+    .inner-card {
+      background: #000000;
+      border: 2px solid var(--ink);
+      box-shadow: 4px 4px 0px var(--cyan);
+      padding: 20px;
+    }
+
+    .gauge-wrap {
+      display: flex;
+      align-items: center;
+      gap: 18px;
+      margin-top: 14px;
+    }
+
+    .gauge {
+      position: relative;
+      width: 118px;
+      height: 118px;
+      flex-shrink: 0;
+    }
+
+    .gauge svg {
+      transform: rotate(-90deg);
+      width: 118px;
+      height: 118px;
+    }
+
+    .gauge circle {
+      fill: none;
+      stroke-width: 11;
+      stroke-linecap: butt;
+    }
+
+    .gauge .track {
+      stroke: #1e293b;
+    }
+
+    .gauge .progress {
+      stroke: var(--cyan);
+      stroke-dasharray: 314;
+      stroke-dashoffset: 314;
+      transition: stroke-dashoffset 0.6s ease, stroke 0.25s ease;
+    }
+
+    .gauge-center {
+      position: absolute;
+      inset: 0;
       display: flex;
       flex-direction: column;
-      justify-content: space-between;
-      gap: 14px;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .score-num {
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 2.1rem;
+      font-weight: 900;
+      line-height: 1;
+    }
+
+    .score-sub {
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 0.68rem;
+      color: var(--muted);
+      margin-top: 3px;
     }
 
     .verdict-pill {
       display: inline-block;
-      width: fit-content;
-      padding: 6px 14px;
-      border-radius: 999px;
-      font-weight: 700;
-      font-size: 0.88rem;
-      letter-spacing: 0.02em;
-    }
-
-    .score-num {
-      font-size: 3rem;
-      font-weight: 800;
-      line-height: 1;
-    }
-
-    .meter-track {
-      width: 100%;
-      height: 12px;
-      background: rgba(148, 163, 184, 0.18);
-      border-radius: 999px;
-      overflow: hidden;
-    }
-
-    .meter-fill {
-      height: 100%;
-      width: 0%;
-      border-radius: 999px;
-      transition: width 0.6s ease, background 0.3s ease;
-    }
-
-    .section-title {
-      font-size: 0.85rem;
+      padding: 6px 12px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-weight: 900;
+      font-size: 0.82rem;
+      letter-spacing: 0.04em;
       text-transform: uppercase;
-      letter-spacing: 0.08em;
-      color: var(--cyan);
-      margin-bottom: 10px;
-      font-weight: 700;
+      border: 2px solid currentColor;
     }
 
     .highlight-box {
-      background: rgba(2, 6, 23, 0.72);
-      border: 1px solid rgba(148, 163, 184, 0.2);
-      border-radius: 12px;
+      background: #0a0f18;
+      border: 2px solid #334155;
       padding: 14px;
-      font-size: 0.94rem;
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 0.9rem;
       word-break: break-word;
     }
 
     mark.flag {
-      background: rgba(239, 68, 68, 0.28);
-      color: #fecaca;
-      border-bottom: 2px solid var(--danger);
-      padding: 0 3px;
-      border-radius: 4px;
+      background: var(--danger);
+      color: #ffffff;
+      padding: 1px 4px;
+      font-weight: 800;
     }
 
     .list {
       list-style: none;
       display: flex;
       flex-direction: column;
-      gap: 8px;
-      margin-top: 8px;
+      gap: 10px;
     }
 
     .list li {
-      background: rgba(15, 23, 42, 0.65);
-      border-left: 3px solid var(--cyan);
-      padding: 9px 12px;
-      border-radius: 8px;
+      background: #0c121c;
+      border: 2px solid #334155;
+      border-left: 6px solid var(--cyan);
+      padding: 10px 12px;
       font-size: 0.9rem;
+      font-weight: 500;
     }
 
     .list.flags li {
@@ -309,21 +457,33 @@
     }
 
     .defang-box {
-      margin-top: 12px;
-      background: rgba(245, 158, 11, 0.1);
-      border: 1px dashed rgba(245, 158, 11, 0.5);
-      padding: 10px 12px;
-      border-radius: 10px;
-      font-size: 0.86rem;
-      color: #fde68a;
+      margin-top: 14px;
+      background: #271a00;
+      border: 2px solid var(--yellow);
+      padding: 11px 13px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 0.84rem;
+      color: #fef08a;
       word-break: break-all;
     }
 
+    .copy-note {
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 0.82rem;
+      font-weight: 800;
+      color: var(--safe);
+      display: none;
+      text-transform: uppercase;
+    }
+
     footer {
+      margin-top: 28px;
       text-align: center;
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
       color: var(--muted);
-      font-size: 0.8rem;
-      margin-top: 26px;
+      font-size: 0.78rem;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
     }
   </style>
 </head>
@@ -331,7 +491,7 @@
   <div class="container">
     <header>
       <div class="brand">
-       <img src="logo.png" alt="LoanKavach Logo" style="width:44px; height:44px; border-radius:12px; object-fit:cover; box-shadow:0 0 24px rgba(34,211,238,0.35);" />
+        <img src="logo.png" alt="LoanKavach Logo" />
         <div>
           <h1>LoanKavach</h1>
           <p id="subtitle">Regional-Language Fake-Loan Message & Link Checker</p>
@@ -339,48 +499,80 @@
       </div>
 
       <div class="top-controls">
-        <span class="privacy-badge" id="privacyBadge">On-Device Only • No Data Uploaded</span>
+        <span class="privacy-badge">
+          <span class="dot"></span>
+          <span id="privacyText">On-Device Only • Zero Upload</span>
+        </span>
         <div class="lang-switch">
-          <button class="lang-btn active" onclick="setLang('en')">English</button>
-          <button class="lang-btn" onclick="setLang('gu')">ગુજરાતી</button>
-          <button class="lang-btn" onclick="setLang('hi')">हिंदी</button>
+          <button class="lang-btn active" onclick="setLang('en', this)">EN</button>
+          <button class="lang-btn" onclick="setLang('gu', this)">ગુજરાતી</button>
+          <button class="lang-btn" onclick="setLang('hi', this)">हिंदी</button>
         </div>
       </div>
     </header>
 
-    <main class="glass">
+    <div class="stats-strip">
+      <div class="stat-card">
+        <div class="stat-icon">01</div>
+        <div>
+          <strong>Privacy-First</strong>
+          <span>Local browser scan only</span>
+        </div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-icon">02</div>
+        <div>
+          <strong>Zero-Click Defense</strong>
+          <span>URLs auto-defanged safely</span>
+        </div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-icon">03</div>
+        <div>
+          <strong>3 Languages</strong>
+          <span>English • ગુજરાતી • हिंदी</span>
+        </div>
+      </div>
+    </div>
+
+    <main class="panel">
       <div class="section-title" id="inputLabel">Paste Loan SMS / WhatsApp Message</div>
       <div class="samples-row">
-        <button class="sample-chip" onclick="loadSample(0)">Fake Instant Loan</button>
-        <button class="sample-chip" onclick="loadSample(1)">APK Download Scam</button>
-        <button class="sample-chip" onclick="loadSample(2)">Upfront Fee Trap</button>
-        <button class="sample-chip" onclick="loadSample(3)">Safe Bank Message</button>
+        <button class="sample-chip" onclick="loadSample(0)">[!] Fake Instant Loan</button>
+        <button class="sample-chip" onclick="loadSample(1)">[!] APK Download Scam</button>
+        <button class="sample-chip" onclick="loadSample(2)">[!] Upfront Fee Trap</button>
+        <button class="sample-chip" onclick="loadSample(3)">[✓] Safe Bank Message</button>
       </div>
 
-      <textarea id="msgInput" placeholder="Paste any suspicious loan offer message here. Links will NEVER be opened..."></textarea>
+      <textarea id="msgInput" placeholder="Paste any suspicious loan offer message here. Links will NOT be opened..."></textarea>
 
       <div class="actions">
         <button class="btn-primary" id="scanBtn" onclick="analyzeMessage()">Scan Safely On-Device</button>
         <button class="btn-secondary" id="clearBtn" onclick="clearAll()">Clear</button>
+        <button class="btn-secondary" id="copyBtn" onclick="copyReport()" style="display:none;">Copy Summary</button>
+        <span class="copy-note" id="copyNote">Copied!</span>
       </div>
 
       <section id="result">
-        <div class="result-grid" style="margin-top: 18px;">
-          <div class="glass score-box" style="padding: 18px;">
-            <div>
-              <span class="verdict-pill" id="verdictPill">HIGH RISK</span>
-              <div style="margin-top: 14px; display: flex; align-items: baseline; gap: 8px;">
-                <span class="score-num" id="scoreNum">0</span>
-                <span style="color: var(--muted); font-weight: 600;">/ 100</span>
+        <div class="result-grid">
+          <div class="inner-card" id="scoreCard">
+            <span class="verdict-pill" id="verdictPill">HIGH RISK</span>
+            <div class="gauge-wrap">
+              <div class="gauge">
+                <svg viewBox="0 0 118 118">
+                  <circle class="track" cx="59" cy="59" r="50"></circle>
+                  <circle class="progress" id="gaugeProgress" cx="59" cy="59" r="50"></circle>
+                </svg>
+                <div class="gauge-center">
+                  <span class="score-num" id="scoreNum">0</span>
+                  <span class="score-sub">RISK / 100</span>
+                </div>
               </div>
-              <p id="verdictDesc" style="margin-top: 8px; font-size: 0.92rem; color: #cbd5e1;"></p>
-            </div>
-            <div class="meter-track">
-              <div class="meter-fill" id="meterFill"></div>
+              <p id="verdictDesc" style="font-size: 0.9rem; color: #e2e8f0;"></p>
             </div>
           </div>
 
-          <div class="glass" style="padding: 18px;">
+          <div class="inner-card">
             <div class="section-title" id="highlightedTitle">Highlighted Message (Safe Plain Text)</div>
             <div class="highlight-box" id="highlightedText"></div>
             <div id="defangContainer"></div>
@@ -388,12 +580,12 @@
         </div>
 
         <div class="result-grid" style="margin-top: 18px;">
-          <div class="glass" style="padding: 18px;">
+          <div class="inner-card">
             <div class="section-title" id="reasonsTitle">Detected Warning Signs</div>
             <ul class="list flags" id="reasonsList"></ul>
           </div>
 
-          <div class="glass" style="padding: 18px;">
+          <div class="inner-card">
             <div class="section-title" id="stepsTitle">Safe Next Steps</div>
             <ul class="list" id="stepsList"></ul>
           </div>
@@ -402,12 +594,13 @@
     </main>
 
     <footer>
-      HACKDAY 2.0 • Problem Statement ID: <strong>FIN07</strong> • Simulation & Educational Demo (Uses Synthetic Data Only)
+      HACKDAY 2.0 • Problem Statement ID: <strong>FIN07</strong> • Synthetic Simulation Demo
     </footer>
   </div>
 
   <script>
     let currentLang = 'en';
+    let lastReportText = '';
 
     const SAMPLES = [
       "CONGRATULATIONS! Your ₹5,00,000 instant loan is pre-approved at 0% interest! NO CIBIL check required. Offer valid only for 1 hour. Click fast: https://bit.ly/quick-cash-now",
@@ -419,34 +612,35 @@
     const UI_TEXT = {
       en: {
         subtitle: "Regional-Language Fake-Loan Message & Link Checker",
-        privacyBadge: "On-Device Only • No Data Uploaded",
+        privacyText: "On-Device Only • Zero Upload",
         inputLabel: "Paste Loan SMS / WhatsApp Message",
-        placeholder: "Paste any suspicious loan offer message here. Links will NEVER be opened...",
+        placeholder: "Paste any suspicious loan offer message here. Links will NOT be opened...",
         scanBtn: "Scan Safely On-Device",
         clearBtn: "Clear",
+        copyBtn: "Copy Summary",
         highlightedTitle: "Highlighted Message (Safe Plain Text)",
         reasonsTitle: "Detected Warning Signs",
         stepsTitle: "Safe Next Steps",
-        defangLabel: "Defanged Link(s) — Blocked & Not Clickable:",
+        defangLabel: "DEFANGED LINK(S) — BLOCKED & NOT CLICKABLE:",
         noFlags: "No major red flags detected. Still verify directly with your official bank branch or app.",
         verdicts: {
           high: {
             label: "HIGH RISK — LIKELY SCAM",
-            desc: "This message shows strong signs of a fake loan scam. Do not click links or send money."
+            desc: "Strong signs of a fake loan scam. Do not click links or send money."
           },
           mid: {
             label: "SUSPICIOUS — BE CAREFUL",
-            desc: "Some misleading or urgent patterns were found. Verify carefully before responding."
+            desc: "Misleading or urgent patterns found. Verify carefully before responding."
           },
           low: {
             label: "LOW RISK — LIKELY SAFE",
-            desc: "Few or no scam signals found, but always check official bank sources yourself."
+            desc: "Few or no scam signals found, but verify via official bank channels."
           }
         },
         steps: {
           high: [
             "Do NOT click the link or download any APK file.",
-            "Never pay an upfront processing fee, GST, or deposit via UPI.",
+            "Do not pay an upfront processing fee, GST, or deposit via UPI.",
             "Block the sender and report fraud at 1930 or cybercrime.gov.in."
           ],
           mid: [
@@ -455,22 +649,23 @@
             "Check if the lender is RBI-registered before sharing any documents."
           ],
           low: [
-            "Never share your OTP, UPI PIN, or Aadhaar/PAN over WhatsApp.",
+            "Do not share your OTP, UPI PIN, or Aadhaar/PAN over WhatsApp.",
             "Confirm loan offers only inside the bank's official website or branch."
           ]
         }
       },
       gu: {
         subtitle: "પ્રાદેશિક ભાષામાં ફેક લોન મેસેજ અને લિંક ચેકર (ઓન-ડિવાઇસ)",
-        privacyBadge: "ફક્ત તમારા ડિવાઇસમાં • ડેટા અપલોડ થતો નથી",
+        privacyText: "ફક્ત તમારા ડિવાઇસમાં • ડેટા અપલોડ નહીં",
         inputLabel: "લોન SMS / WhatsApp મેસેજ અહીં પેસ્ટ કરો",
-        placeholder: "કોઈ પણ શંકાસ્પદ લોન મેસેજ અહીં પેસ્ટ કરો. લિંક ક્યારેય ઓપન થશે નહીં...",
+        placeholder: "કોઈ પણ શંકાસ્પદ લોન મેસેજ અહીં પેસ્ટ કરો. લિંક ઓપન થશે નહીં...",
         scanBtn: "સુરક્ષિત રીતે સ્કેન કરો",
         clearBtn: "સાફ કરો",
+        copyBtn: "સારાંશ કોપી કરો",
         highlightedTitle: "હાઇલાઇટ કરેલો મેસેજ (સુરક્ષિત ટેક્સ્ટ)",
         reasonsTitle: "મળેલા ખતરાના સંકેતો (Warning Signs)",
         stepsTitle: "હવે શું કરવું? (સુરક્ષિત પગલાં)",
-        defangLabel: "સુરક્ષિત (Defanged) લિંક — ક્લિક ન કરી શકાય:",
+        defangLabel: "સુરક્ષિત (DEFANGED) લિંક — ક્લિક ન કરી શકાય:",
         noFlags: "કોઈ મોટો ખતરો મળ્યો નથી. છતાં તમારી બેંકની ઓફિશિયલ એપમાં જ ચેક કરો.",
         verdicts: {
           high: {
@@ -483,13 +678,13 @@
           },
           low: {
             label: "ઓછું જોખમ — સુરક્ષિત લાગે છે",
-            desc: "કોઈ મોટા સ્કેમ સંકેતો નથી, પરંતુ હંમેશા બેંકની ઓફિશિયલ સાઇટ પર જ ખાતરી કરો."
+            desc: "કોઈ મોટા સ્કેમ સંકેતો નથી, પરંતુ હંમેશા બેંકની ઓફિશિયલ સાઇટ પર ખાતરી કરો."
           }
         },
         steps: {
           high: [
             "કોઈ પણ લિંક પર ક્લિક ન કરો અને APK ફાઇલ ડાઉનલોડ ન કરો.",
-            "UPI દ્વારા અગાઉથી પ્રોસેસિંગ ફી કે ડિપોઝિટ ક્યારેય ન આપો.",
+            "UPI દ્વારા અગાઉથી પ્રોસેસિંગ ફી કે ડિપોઝિટ ન આપો.",
             "મોકલનારને બ્લોક કરો અને 1930 અથવા cybercrime.gov.in પર રિપોર્ટ કરો."
           ],
           mid: [
@@ -498,22 +693,23 @@
             "દસ્તાવેજ આપતા પહેલા ખાતરી કરો કે સંસ્થા RBI રજિસ્ટર્ડ છે કે નહીં."
           ],
           low: [
-            "WhatsApp પર OTP, UPI PIN કે બેંક વિગતો ક્યારેય શેર ન કરો.",
+            "WhatsApp પર OTP, UPI PIN કે બેંક વિગતો શેર ન કરો.",
             "ફક્ત ઓફિશિયલ બેંક બ્રાન્ચ અથવા વેબસાઇટ પરથી જ લોન તપાસો."
           ]
         }
       },
       hi: {
         subtitle: "क्षेत्रीय भाषा में फेक लोन मैसेज और लिंक चेकर (ऑन-डिवाइस)",
-        privacyBadge: "सिर्फ आपके डिवाइस में • डेटा अपलोड नहीं होता",
+        privacyText: "सिर्फ आपके डिवाइस में • डेटा अपलोड नहीं",
         inputLabel: "लोन SMS / WhatsApp मैसेज यहाँ पेस्ट करें",
-        placeholder: "कोई भी संदिग्ध लोन ऑफर मैसेज यहाँ पेस्ट करें। लिंक कभी नहीं खोले जाएंगे...",
+        placeholder: "कोई भी संदिग्ध लोन ऑफर मैसेज यहाँ पेस्ट करें। लिंक नहीं खोले जाएंगे...",
         scanBtn: "सुरक्षित रूप से स्कैन करें",
         clearBtn: "साफ़ करें",
+        copyBtn: "सारांश कॉपी करें",
         highlightedTitle: "हाइलाइट किया गया मैसेज (सुरक्षित टेक्स्ट)",
         reasonsTitle: "मिले खतरे के संकेत (Warning Signs)",
         stepsTitle: "अब क्या करें? (सुरक्षित कदम)",
-        defangLabel: "सुरक्षित (Defanged) लिंक — क्लिक नहीं हो सकती:",
+        defangLabel: "सुरक्षित (DEFANGED) लिंक — क्लिक नहीं हो सकती:",
         noFlags: "कोई बड़ा खतरा नहीं मिला। फिर भी अपने बैंक के आधिकारिक ऐप से पुष्टि करें।",
         verdicts: {
           high: {
@@ -526,13 +722,13 @@
           },
           low: {
             label: "कम जोखिम — सुरक्षित लगता है",
-            desc: "कोई बड़ा स्कैम संकेत नहीं मिला, लेकिन हमेशा आधिकारिक बैंक स्रोत से जांचें।"
+            desc: "कोई बड़ा स्कैम संकेत नहीं मिला, लेकिन आधिकारिक बैंक स्रोत से जांचें।"
           }
         },
         steps: {
           high: [
             "किसी भी लिंक पर क्लिक न करें और न ही APK फ़ाइल डाउनलोड करें।",
-            "UPI से पहले प्रोसेसिंग फीस या डिपॉजिट कभी न दें।",
+            "UPI से पहले प्रोसेसिंग फीस या डिपॉजिट न दें।",
             "भेजने वाले को ब्लॉक करें और 1930 या cybercrime.gov.in पर रिपोर्ट करें।"
           ],
           mid: [
@@ -541,7 +737,7 @@
             "दस्तावेज़ देने से पहले जांचें कि कंपनी RBI में पंजीकृत है।"
           ],
           low: [
-            "WhatsApp पर OTP, UPI PIN या बैंक जानकारी कभी साझा न करें।",
+            "WhatsApp पर OTP, UPI PIN या बैंक जानकारी साझा न करें।",
             "केवल आधिकारिक बैंक शाखा या वेबसाइट से ही लोन ऑफर जांचें।"
           ]
         }
@@ -562,9 +758,9 @@
         pattern: /\b(processing\s*fee|advance|pay\s*₹?\d+|deposit|refundable\s*fee|via\s*upi|release\s*money)\b/gi,
         score: 30,
         reason: {
-          en: "Upfront fee trap — real banks do not ask for advance UPI fees.",
-          gu: "અગાઉથી ફીની લાલચ — સાચી બેંક ક્યારેય અગાઉથી UPI ફી નથી માંગતી.",
-          hi: "एडवांस फीस का जाल — असली बैंक पहले से UPI फीस नहीं मांगते।"
+          en: "Upfront fee trap — real banks typically do not ask for advance UPI fees.",
+          gu: "અગાઉથી ફીની લાલચ — સાચી બેંક સામાન્ય રીતે અગાઉથી UPI ફી નથી માંગતી.",
+          hi: "एडवांस फीस का जाल — असली बैंक आमतौर पर पहले से UPI फीस नहीं मांगते।"
         }
       },
       {
@@ -596,24 +792,22 @@
       }
     ];
 
-    function setLang(lang) {
+    function setLang(lang, btn) {
       currentLang = lang;
-      document.querySelectorAll('.lang-btn').forEach(btn => {
-        btn.classList.toggle('active', btn.textContent.toLowerCase().includes(lang === 'en' ? 'eng' : lang === 'gu' ? 'ગુ' : 'हि'));
-      });
+      document.querySelectorAll('.lang-btn').forEach(b => b.classList.remove('active'));
+      if (btn) btn.classList.add('active');
       const t = UI_TEXT[lang];
       document.getElementById('subtitle').textContent = t.subtitle;
-      document.getElementById('privacyBadge').textContent = t.privacyBadge;
+      document.getElementById('privacyText').textContent = t.privacyText;
       document.getElementById('inputLabel').textContent = t.inputLabel;
       document.getElementById('msgInput').placeholder = t.placeholder;
       document.getElementById('scanBtn').textContent = t.scanBtn;
       document.getElementById('clearBtn').textContent = t.clearBtn;
+      document.getElementById('copyBtn').textContent = t.copyBtn;
       document.getElementById('highlightedTitle').textContent = t.highlightedTitle;
       document.getElementById('reasonsTitle').textContent = t.reasonsTitle;
       document.getElementById('stepsTitle').textContent = t.stepsTitle;
-      if (document.getElementById('result').style.display === 'block') {
-        analyzeMessage();
-      }
+      if (document.getElementById('result').style.display === 'block') analyzeMessage();
     }
 
     function loadSample(idx) {
@@ -624,6 +818,7 @@
     function clearAll() {
       document.getElementById('msgInput').value = '';
       document.getElementById('result').style.display = 'none';
+      document.getElementById('copyBtn').style.display = 'none';
     }
 
     function escapeHtml(str) {
@@ -667,31 +862,44 @@
       const level = score >= 60 ? 'high' : score >= 25 ? 'mid' : 'low';
       const color = level === 'high' ? 'var(--danger)' : level === 'mid' ? 'var(--warn)' : 'var(--safe)';
 
+      const scoreCard = document.getElementById('scoreCard');
+      scoreCard.style.boxShadow = `4px 4px 0px ${color}`;
+
       const pill = document.getElementById('verdictPill');
       pill.textContent = t.verdicts[level].label;
-      pill.style.background = level === 'high' ? 'rgba(239,68,68,0.18)' : level === 'mid' ? 'rgba(245,158,11,0.18)' : 'rgba(16,185,129,0.18)';
+      pill.style.background = level === 'high' ? '#450a0a' : level === 'mid' ? '#451a03' : '#052e16';
       pill.style.color = color;
-      pill.style.border = `1px solid ${color}`;
 
-      document.getElementById('scoreNum').textContent = score;
-      document.getElementById('scoreNum').style.color = color;
+      const scoreEl = document.getElementById('scoreNum');
+      scoreEl.textContent = score;
+      scoreEl.style.color = color;
       document.getElementById('verdictDesc').textContent = t.verdicts[level].desc;
 
-      const fill = document.getElementById('meterFill');
-      fill.style.width = `${score}%`;
-      fill.style.background = color;
+      const circumference = 314;
+      const progress = document.getElementById('gaugeProgress');
+      progress.style.stroke = color;
+      progress.style.strokeDashoffset = circumference - (circumference * score) / 100;
 
       document.getElementById('highlightedText').innerHTML = safeHtml;
 
-      const reasonsList = document.getElementById('reasonsList');
-      reasonsList.innerHTML = reasons.length
+      document.getElementById('reasonsList').innerHTML = reasons.length
         ? reasons.map(r => `<li>${r}</li>`).join('')
         : `<li style="border-left-color: var(--safe);">${t.noFlags}</li>`;
 
-      const stepsList = document.getElementById('stepsList');
-      stepsList.innerHTML = t.steps[level].map(s => `<li>${s}</li>`).join('');
+      document.getElementById('stepsList').innerHTML = t.steps[level].map(s => `<li>${s}</li>`).join('');
 
+      lastReportText = `LoanKavach Scan Result\nVerdict: ${t.verdicts[level].label} (${score}/100)\nFlags: ${reasons.length ? reasons.join(' | ') : 'None'}\nTip: Avoid clicking unknown loan links or paying upfront fees.`;
+      document.getElementById('copyBtn').style.display = 'inline-block';
       document.getElementById('result').style.display = 'block';
+    }
+
+    function copyReport() {
+      if (!lastReportText) return;
+      navigator.clipboard.writeText(lastReportText).then(() => {
+        const note = document.getElementById('copyNote');
+        note.style.display = 'inline';
+        setTimeout(() => note.style.display = 'none', 1800);
+      });
     }
   </script>
 </body>

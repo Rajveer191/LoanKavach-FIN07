@@ -1,9 +1,53 @@
 # LoanKavach-FIN07
 LoanKavach (FIN07): 100% On-Device, Privacy-First Regional-Language (English, Gujarati, Hindi) Fake-Loan Message &amp; Suspicious Link Checker built for HACKDAY 2.0.
 
-🚨 Problem Statement (FIN07)Everyday smartphone users receive fake loan offers via SMS and WhatsApp promising "0% interest", "No CIBIL check", or "instant approval in 5 minutes". Most existing cyber-safety tools are English-only and require users to click suspicious links or upload personal messages to a remote server.LoanKavach solves this by letting anyone paste a suspicious loan message and receive an instant, explainable risk verdict in English, Gujarati (ગુજરાતી), or Hindi (हिंदी) — entirely inside the browser.✨ Key Features100% On-Device Privacy: Zero backend, zero servers, zero API calls. Messages never leave the user's device.3 Regional Languages: Full UI, warning signs, and safe next steps in English, ગુજરાતી, and हिंदी.Auto-Defanging of URLs: Converts dangerous links into safe, non-clickable plain text (e.g., hxxps://www[.]example[.]com/404).0–100 Risk Gauge & Ranking: Instant visual classification into Low Risk (0–24), Suspicious (25–59), and High Risk (60–100).Dark Cyber-Brutalism UI: High-contrast 2px solid borders, sharp edges, offset shadows, and monospace typography built for instant readability of red flags.One-Click Copy Summary: Easily copy the scan report to share with family or report scams to 1930 / cybercrime.gov.in.Built-in Demo Samples: Preloaded synthetic scam and safe messages for instant testing during judging.⚙️ How the Risk-Scoring Engine WorksLoanKavach uses a transparent, client-side JavaScript rule engine (RULES) that scans messages against multiple fraud & anomaly patterns (capped at 100):Pattern CategoryExamples DetectedRisk PointsAPK Download Trap.apk direct download links+40Raw IP Address Linkhttp://192.168.x.x / IPv4 URLs+40High-Risk TLD.xyz, .top, .tk, .loan, .click, .vip+35Upfront Fee Trapprocessing fee, advance, via UPI, deposit+30URL Shortenersbit.ly, tinyurl.com, t.co, rb.gy, cutt.ly+30Unrealistic Promise0% interest, no CIBIL, instant loan, in 5 minutes+25URL / Error Anomalies404, error=, redirect_uri_mismatch, failed+25Suspicious URL Pathlogin, verify, kyc, claim, loan inside URL+25Urgency Pressureurgent, within 1 hour, last chance, immediately+20Unencrypted HTTPhttp:// links (no HTTPS)+20External Link NoticeAny https:// or www. link (prompts manual check)+15Verdict Thresholds🟢 0 – 24: LOW RISK — LIKELY SAFE🟡 25 – 59: SUSPICIOUS — BE CAREFUL🔴 60 – 100: HIGH RISK — LIKELY SCAM🚀 Tech Stack & DeploymentFrontend: Pure HTML5, CSS3 (Dark Cyber-Brutalism), Vanilla JavaScript (ES6+)Architecture: Zero-dependency, single-file static web appVersion Control: GitHubHosting: Vercel (instant edge deployment)📂 Project StructureLoanKavach-FIN07/
-├── index.html          # Complete on-device web app (UI + Rules Engine + i18n)
-├── logo.png            # Custom LoanKavach cyber-shield logo &amp; favicon
-└── README.md           # Project documentation
-🧪 Run LocallyNo build step or installation required:Clone the repository:git clone https://github.com/Rajveer191/LoanKavach-FIN07.git
-Open index.html in any modern web browser.🛡️ Safety DisclaimerThis tool is built for educational and hackathon demonstration purposes using synthetic sample messages. Always verify loan offers directly with your official bank branch, mobile app, or RBI-registered lender. Report cyber fraud in India at 1930 or cybercrime.gov.in.
+# 🛡️ LoanKavach (FIN07)
+
+**Regional-Language Fake-Loan Message & Link Checker** — *100% On-Device, Zero Upload, Privacy-First.*
+
+> Built for **HACKDAY 2.0** | Problem Statement ID: **FIN07**
+
+---
+
+## 🚨 Problem Statement
+Fake instant-loan messages and phishing links are spreading rapidly across SMS and WhatsApp in regional languages. Most cyber-safety tools are English-only or require uploading sensitive messages to a cloud server.
+
+## 💡 Proposed Solution
+**LoanKavach** is a lightweight, client-side web application that scans suspicious loan offers directly inside the user's browser:
+- **Zero Backend / Zero Upload:** Messages never leave your device.
+- **Auto-Defanging:** Converts suspicious URLs (`hxxps://...[.]`) into safe, non-clickable plain text.
+- **3 Languages Supported:** English, **ગુજરાતી**, and **हिंदी**.
+- **Explainable 0–100 Risk Score:** Highlights exact red flags with safe next steps (`1930` / `cybercrime.gov.in`).
+
+---
+
+## ⚙️ How the Scoring Engine Works
+| Verdict | Score Range | Action |
+| :--- | :---: | :--- |
+| **LOW RISK** | `0 – 24` | Likely safe; still verify via official bank app. |
+| **SUSPICIOUS** | `25 – 59` | Warning signs or link anomalies found. Be careful. |
+| **HIGH RISK** | `60 – 100` | Strong scam patterns detected. Do not click or pay. |
+
+### Key Detection Rules
+- Unrealistic promises (`0% interest`, `no CIBIL`, `instant loan`) → **+25 pts**
+- Upfront fee traps (`processing fee`, `advance`, `via UPI`) → **+30 pts**
+- Urgency pressure (`urgent`, `last chance`, `within 1 hour`) → **+20 pts**
+- Shortened URLs (`bit.ly`, `tinyurl`, `rb.gy`) → **+30 pts**
+- High-risk TLDs (`.xyz`, `.top`, `.tk`, `.loan`) → **+35 pts**
+- Raw IP links / `.apk` downloads → **+40 pts**
+- Error / redirect anomalies (`404`, `redirect_uri_mismatch`, `error=`) → **+25 pts**
+- External links (`https://`, `www.`) → **+15 pts**
+
+---
+
+## 🛠️ Tech Stack
+- **Frontend:** HTML5, CSS3 (Dark Cyber-Brutalism UI), Vanilla JavaScript
+- **Hosting:** GitHub + Vercel
+- **Privacy:** 100% Client-Side (Zero API / Zero Database)
+
+---
+
+## 🚀 Live Demo & Submission
+- **Source Code:** `github.com/Rajveer191/LoanKavach-FIN07`
+- **Hosted on:** Vercel
+- **License:** MIT (Built for educational & hackathon demo use)
